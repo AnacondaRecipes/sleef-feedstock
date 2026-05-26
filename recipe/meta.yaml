@@ -10,7 +10,7 @@ source:
   sha256: af60856abac08a3b5e72a8d156dd71fec1f7ac23de8ee67793f45f9edcdf0908
 
 build:
-  number: 1
+  number: 2
   string: {{ openmp_impl | replace("-", "_") }}_h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}
   run_exports:
     # SO name changes at minor rev bumps.
@@ -24,7 +24,7 @@ requirements:
     - {{ compiler('cxx') }}
     - cmake
     - git
-    - ninja-base  # [unix]
+    - ninja-base
   host:
     - libgomp {{ cxx_compiler_version }}      # [openmp_impl == "libgomp"]
     - intel-openmp                            # [openmp_impl == "intel-openmp"]
@@ -38,6 +38,7 @@ test:
   commands:
     - test -f $PREFIX/include/sleef.h  # [unix]
     - if not exist %PREFIX%\\Library\\include\\sleef.h exit 1  # [win]
+    - if not exist %PREFIX%\\Library\\bin\\sleef.dll exit 1    # [win]
 
 about:
   home: https://sleef.org
