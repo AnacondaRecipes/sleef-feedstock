@@ -8,6 +8,8 @@ package:
 source:
   url: https://github.com/shibatch/{{ name }}/archive/{{ version }}.tar.gz
   sha256: af60856abac08a3b5e72a8d156dd71fec1f7ac23de8ee67793f45f9edcdf0908
+  patches:                  # [win and arm64]
+    - win-arm64-cpuid.patch # [win and arm64]
 
 build:
   number: 3
