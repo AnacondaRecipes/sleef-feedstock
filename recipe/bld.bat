@@ -1,8 +1,8 @@
 mkdir build
 cd build
 
-set SLEEF_EXTRA_ARGS=
-if "%target_platform%"=="win-arm64" set SLEEF_EXTRA_ARGS=-DSLEEF_ARCH_AARCH64=ON
+set "SLEEF_EXTRA_ARGS=-DSLEEF_BUILD_QUAD=ON"
+if "%target_platform%"=="win-arm64" set "SLEEF_EXTRA_ARGS=-DSLEEF_ARCH_AARCH64=ON -DSLEEF_BUILD_QUAD=OFF"
 
 cmake ^
     -G "Ninja" ^
@@ -11,7 +11,6 @@ cmake ^
     -DSLEEF_BUILD_SHARED_LIBS=ON ^
     -DSLEEF_BUILD_SCALAR_LIB=ON ^
     %SLEEF_EXTRA_ARGS% ^
-    -DSLEEF_BUILD_QUAD=ON ^
     -DSLEEF_BUILD_GNUABI_LIBS=ON ^
     -DSLEEF_ENABLE_TLFLOAT=OFF ^
     -DCMAKE_PREFIX_PATH=%LIBRARY_PREFIX% ^
